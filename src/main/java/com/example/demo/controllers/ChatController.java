@@ -1,5 +1,6 @@
 package com.example.demo.controllers;
 
+import com.example.demo.advisors.TokenAuditAdvisor;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,11 +19,12 @@ public class ChatController {
     }
 
 
-    @GetMapping("/chat")
+    @GetMapping("/ollama/advisor")
     public String chat(@RequestParam("message") String message) {
         return ollamaChatClient
                 .prompt()
-                //.advisors(new TokenUsageAuditAdvisor())
+                // it's used in ChatClientCOnfig
+//                .advisors(new TokenAuditAdvisor())
                 .system("""
                         You are an internal IT helpdesk assistant. Your role is to assist 
                         employees with IT-related issues such as resetting passwords, 
